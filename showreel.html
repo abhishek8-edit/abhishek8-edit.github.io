@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhishek — Cinematic Showreel Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bone: #EAE8DD;
+      --espresso: #292820;
+      --olive: #737B46;
+      --warm-grey: #77776D;
+      --soft-beige: #DCDACD;
+      --deep-olive: #30382B;
+      --font-h: 'Space Grotesk', sans-serif;
+      --font-b: 'DM Sans', sans-serif;
+      --font-m: 'IBM Plex Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #171A15;
+      color: var(--bone);
+      font-family: var(--font-b);
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem clamp(1rem, 3vw, 2.5rem);
+      border-bottom: 1px solid rgba(234, 232, 221, 0.12);
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      font-family: var(--font-m);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #C7C6B9;
+      text-decoration: none;
+    }
+    .back-link:hover { color: var(--bone); }
+
+    .style-tabs {
+      display: flex;
+      gap: 0.35rem;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(234, 232, 221, 0.07);
+      border: 1px solid rgba(234, 232, 221, 0.14);
+      flex-wrap: wrap;
+    }
+
+    .style-tab {
+      border: none;
+      background: transparent;
+      color: #C7C6B9;
+      font-family: var(--font-m);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.44rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 240ms ease, color 240ms ease;
+    }
+
+    .style-tab.active {
+      background: var(--olive);
+      color: var(--bone);
+    }
+
+    /* Main 16:9 Cinema Stage */
+    .stage-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1rem, 3vw, 2rem);
+      gap: 1.15rem;
+    }
+
+    .cinema-stage {
+      position: relative;
+      width: min(1160px, 100%);
+      aspect-ratio: 16 / 9;
+      background: var(--deep-olive);
+      border: 1px solid rgba(234, 232, 221, 0.22);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Subtle film grain */
+    .cinema-stage::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 30;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    }
+
+    /* Style themes */
+    .cinema-stage.mode-fast {
+      background: #1B1D17;
+    }
+    .cinema-stage.mode-editorial {
+      background: var(--bone);
+      color: var(--espresso);
+    }
+
+    /* Scenes */
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(1.5rem, 5vw, 4.5rem);
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.04);
+      transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scene.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .scene-bone {
+      background: var(--bone);
+      color: var(--espresso);
+    }
+    .scene-beige {
+      background: var(--soft-beige);
+      color: var(--espresso);
+    }
+    .scene-olive {
+      background: var(--deep-olive);
+      color: var(--bone);
+    }
+
+    /* Animated text reveal inside active scene */
+    .anim-up {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1), transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scene.active .anim-up {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .delay-1 { transition-delay: 120ms; }
+    .delay-2 { transition-delay: 260ms; }
+    .delay-3 { transition-delay: 420ms; }
+
+    .eyebrow {
+      font-family: var(--font-m);
+      font-size: clamp(0.6rem, 1.1vw, 0.78rem);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--olive);
+      margin-bottom: 0.9rem;
+    }
+    .scene-olive .eyebrow { color: #C5C6B8; }
+
+    .hero-h {
+      font-family: var(--font-h);
+      font-weight: 700;
+      font-size: clamp(1.9rem, 5.2vw, 4.65rem);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+    }
+    .hero-h .olive { color: var(--olive); }
+
+    .sub {
+      margin-top: 1rem;
+      font-size: clamp(0.78rem, 1.35vw, 1.1rem);
+      color: var(--warm-grey);
+      max-width: 560px;
+    }
+    .scene-olive .sub { color: #C5C6B8; }
+
+    /* Dual Real Video Split Scene */
+    .split-scene {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: clamp(0.75rem, 2.2vw, 2rem);
+      height: 100%;
+    }
+
+    .vid-box {
+      position: relative;
+      height: 82%;
+      margin-inline: auto;
+      aspect-ratio: 9 / 16;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid rgba(234, 232, 221, 0.45);
+      background: #121410;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .vid-box.after {
+      border-color: var(--olive);
+      border-width: 3px;
+    }
+
+    .vid-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .vid-badge {
+      position: absolute;
+      top: 0.55rem;
+      left: 0.55rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 4px;
+      background: rgba(41, 40, 32, 0.86);
+      color: var(--bone);
+      font-family: var(--font-m);
+      font-size: 0.58rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .vid-box.after .vid-badge { background: var(--olive); }
+
+    .split-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .split-arrow {
+      font-size: clamp(1.2rem, 2.5vw, 2.2rem);
+      color: var(--olive);
+    }
+    .split-caption {
+      font-family: var(--font-m);
+      font-size: clamp(0.5rem, 0.9vw, 0.68rem);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.78;
+      max-width: 120px;
+    }
+
+    /* Full Background Video Scene */
+    .bg-video-scene {
+      padding: 0;
+    }
+    .bg-video-scene video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .bg-video-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(23,26,21,0.55) 0%, rgba(23,26,21,0.18) 50%, rgba(23,26,21,0.78) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(1.2rem, 3.5vw, 2.8rem);
+    }
+
+    /* Deliverables 2x2 */
+    .deliv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(0.6rem, 1.5vw, 1.2rem);
+      margin-top: clamp(0.8rem, 2vw, 1.8rem);
+    }
+    .deliv-card {
+      padding: clamp(0.75rem, 2vw, 1.6rem);
+      background: var(--bone);
+      border: 1px solid rgba(41, 40, 32, 0.16);
+      border-radius: 6px;
+    }
+    .deliv-card.dark {
+      background: var(--deep-olive);
+      color: var(--bone);
+      border-color: var(--deep-olive);
+    }
+    .deliv-num {
+      font-family: var(--font-m);
+      font-size: clamp(0.58rem, 1vw, 0.74rem);
+      color: var(--olive);
+      margin-bottom: 0.3rem;
+    }
+    .deliv-card.dark .deliv-num { color: #C5C6B8; }
+    .deliv-title {
+      font-family: var(--font-h);
+      font-size: clamp(0.9rem, 1.9vw, 1.5rem);
+      font-weight: 700;
+    }
+    .deliv-sub {
+      font-size: clamp(0.64rem, 1.05vw, 0.88rem);
+      color: var(--warm-grey);
+      margin-top: 0.2rem;
+    }
+    .deliv-card.dark .deliv-sub { color: #C5C6B8; }
+
+    /* Outro pill */
+    .cta-pill {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.75rem 1.45rem;
+      border-radius: 999px;
+      background: var(--olive);
+      color: var(--bone);
+      font-family: var(--font-m);
+      font-size: clamp(0.62rem, 1.1vw, 0.86rem);
+      text-decoration: none;
+      width: fit-content;
+    }
+
+    /* Stage Progress HUD */
+    .hud-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: rgba(234, 232, 221, 0.15);
+      z-index: 35;
+    }
+    .hud-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--olive);
+    }
+
+    /* Controls below stage */
+    .controls {
+      width: min(1160px, 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      border: 1px solid rgba(234, 232, 221, 0.22);
+      background: rgba(234, 232, 221, 0.06);
+      color: var(--bone);
+      font-family: var(--font-m);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.15rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 220ms ease, border-color 220ms ease;
+    }
+    .ctrl-btn:hover { background: rgba(234, 232, 221, 0.14); border-color: var(--bone); }
+    .ctrl-btn.primary { background: var(--olive); border-color: var(--olive); }
+    .ctrl-btn.primary:hover { background: var(--bone); color: var(--deep-olive); }
+
+    .scene-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .scene-dot {
+      width: 24px;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(234, 232, 221, 0.2);
+      border: none;
+      cursor: pointer;
+      transition: background 220ms ease, width 220ms ease;
+    }
+    .scene-dot.active {
+      background: var(--olive);
+      width: 38px;
+    }
+
+    .time-label {
+      font-family: var(--font-m);
+      font-size: 0.72rem;
+      color: #C5C6B8;
+    }
+
+    @media (max-width: 640px) {
+      .split-arrow { display: none; }
+      .split-scene { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+      .split-center { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html#showreel" class="back-link">← Back to Portfolio</a>
+    <div class="style-tabs" role="tablist" aria-label="Showreel Style">
+      <button class="style-tab active" data-style="cinematic">01 Cinematic</button>
+      <button class="style-tab" data-style="fast">02 Fast-Cut Hook</button>
+      <button class="style-tab" data-style="editorial">03 Minimal Editorial</button>
+    </div>
+    <span class="time-label" id="sceneLabel">Scene 1 / 6</span>
+  </header>
+
+  <main class="stage-wrap">
+    <div class="cinema-stage mode-cinematic" id="stage">
+      <!-- Scene 1: Opening Hook -->
+      <section class="scene scene-olive active" data-dur="4200">
+        <span class="eyebrow anim-up">Abhishek &bull; Creative Video Editor</span>
+        <h1 class="hero-h anim-up delay-1">
+          Raw footage in.<br/>
+          <span class="olive">Stop-scrolling</span><br/>
+          edits out.
+        </h1>
+        <p class="sub anim-up delay-2" id="hookSub">Cinematic storytelling, clean motion graphics, and sound design built to keep viewers watching.</p>
+      </section>
+
+      <!-- Scene 2: Proof 01 — Real Estate Before & After -->
+      <section class="scene scene-bone" data-dur="6800">
+        <div class="split-scene">
+          <div class="vid-box">
+            <video src="assets/real-estate-raw.mp4" muted loop playsinline preload="metadata"></video>
+            <span class="vid-badge">Before &bull; Raw</span>
+          </div>
+          <div class="split-center">
+            <span class="split-arrow">→</span>
+            <span class="split-caption">Real Estate Promotional Reel</span>
+          </div>
+          <div class="vid-box after">
+            <video src="assets/real-estate-reel.mp4" muted loop playsinline preload="metadata"></video>
+            <span class="vid-badge">After &bull; Edit</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 3: Full Cinematic Highlight -->
+      <section class="scene scene-olive bg-video-scene" data-dur="6500">
+        <video src="assets/cinematic-showreel.mp4" muted loop playsinline preload="metadata"></video>
+        <div class="bg-video-scrim">
+          <span class="eyebrow">Pacing &bull; Rhythm &bull; Visual Flow</span>
+          <div>
+            <h2 class="hero-h anim-up" style="font-size:clamp(1.6rem,4vw,3.4rem);">Every cut has a <span class="olive">purpose.</span></h2>
+            <p class="sub anim-up delay-1">Short-form hooks, YouTube storytelling, and smooth transitions tuned for retention.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 4: What Clients Get -->
+      <section class="scene scene-beige" data-dur="5800">
+        <span class="eyebrow anim-up">What You Get</span>
+        <h2 class="hero-h anim-up delay-1" style="font-size:clamp(1.5rem,3.6vw,3rem);">Built for creators &amp; brands.</h2>
+        <div class="deliv-grid anim-up delay-2">
+          <div class="deliv-card">
+            <div class="deliv-num">01</div>
+            <div class="deliv-title">Reels &amp; Shorts</div>
+            <div class="deliv-sub">Tight vertical pacing &amp; clean captions.</div>
+          </div>
+          <div class="deliv-card">
+            <div class="deliv-num">02</div>
+            <div class="deliv-title">YouTube Long-Form</div>
+            <div class="deliv-sub">Story structure, B-roll &amp; flow.</div>
+          </div>
+          <div class="deliv-card">
+            <div class="deliv-num">03</div>
+            <div class="deliv-title">Motion Graphics</div>
+            <div class="deliv-sub">Kinetic type &amp; smooth transitions.</div>
+          </div>
+          <div class="deliv-card dark">
+            <div class="deliv-num">04</div>
+            <div class="deliv-title">Sound &amp; Color</div>
+            <div class="deliv-sub">Clear voice mix &amp; balanced grade.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 5: Proof 02 — Clip 03 Before & After -->
+      <section class="scene scene-olive" data-dur="6800">
+        <div class="split-scene">
+          <div class="vid-box">
+            <video src="assets/clip-03-raw.mp4" muted loop playsinline preload="metadata"></video>
+            <span class="vid-badge">Before &bull; Raw</span>
+          </div>
+          <div class="split-center">
+            <span class="split-arrow">→</span>
+            <span class="split-caption">Short-Form Reel &bull; Raw to Final</span>
+          </div>
+          <div class="vid-box after">
+            <video src="assets/clip-03-final.mp4" muted loop playsinline preload="metadata"></video>
+            <span class="vid-badge">After &bull; Edit</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 6: CTA Outro -->
+      <section class="scene scene-olive" data-dur="5500">
+        <span class="eyebrow anim-up">Ready to Work Together?</span>
+        <h2 class="hero-h anim-up delay-1">
+          Let's create something<br/>
+          <span class="olive">worth watching.</span>
+        </h2>
+        <p class="sub anim-up delay-2">Send your raw footage link on email or WhatsApp and let's plan your next video.</p>
+        <a href="index.html#contact" class="cta-pill anim-up delay-3">abhishek.work628@gmail.com &bull; +91 87439 00268</a>
+      </section>
+
+      <div class="hud-progress"><div class="hud-bar" id="hudBar"></div></div>
+    </div>
+
+    <div class="controls">
+      <div class="ctrl-group">
+        <button class="ctrl-btn primary" id="playBtn">❚❚ Pause</button>
+        <button class="ctrl-btn" id="prevBtn">← Prev</button>
+        <button class="ctrl-btn" id="nextBtn">Next →</button>
+        <button class="ctrl-btn" id="fsBtn">Fullscreen</button>
+      </div>
+      <div class="scene-dots" id="dots"></div>
+      <a href="index.html#contact" class="ctrl-btn primary" style="text-decoration:none;">Hire Abhishek ↗</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const stage = document.getElementById('stage');
+      const scenes = Array.from(document.querySelectorAll('.scene'));
+      const dotsWrap = document.getElementById('dots');
+      const hudBar = document.getElementById('hudBar');
+      const sceneLabel = document.getElementById('sceneLabel');
+      const playBtn = document.getElementById('playBtn');
+      const hookSub = document.getElementById('hookSub');
+
+      let idx = 0;
+      let playing = true;
+      let speedMult = 1;
+      let startTime = performance.now();
+
+      const styleConfig = {
+        cinematic: {
+          mult: 1,
+          cls: 'mode-cinematic',
+          sub: 'Cinematic storytelling, clean motion graphics, and sound design built to keep viewers watching.',
+        },
+        fast: {
+          mult: 0.62,
+          cls: 'mode-fast',
+          sub: 'Fast-cut energy designed for Instagram Reels, YouTube Shorts, and immediate attention.',
+        },
+        editorial: {
+          mult: 1.15,
+          cls: 'mode-editorial',
+          sub: 'Calm, story-first editorial cuts crafted for YouTubers, brands, and clear visual pacing.',
+        },
+      };
+
+      // Build dots
+      scenes.forEach((_, i) => {
+        const d = document.createElement('button');
+        d.className = 'scene-dot' + (i === 0 ? ' active' : '');
+        d.setAttribute('aria-label', `Scene ${i + 1}`);
+        d.addEventListener('click', () => go(i));
+        dotsWrap.appendChild(d);
+      });
+      const dots = Array.from(dotsWrap.querySelectorAll('.scene-dot'));
+
+      function syncVideos(activeScene) {
+        scenes.forEach((s) => {
+          const vids = s.querySelectorAll('video');
+          if (s === activeScene && playing) {
+            vids.forEach((v) => {
+              v.currentTime = 0;
+              v.play().catch(() => {});
+            });
+          } else {
+            vids.forEach((v) => v.pause());
+          }
+        });
+      }
+
+      function go(nextIdx) {
+        idx = (nextIdx + scenes.length) % scenes.length;
+        scenes.forEach((s, i) => s.classList.toggle('active', i === idx));
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+        sceneLabel.textContent = `Scene ${idx + 1} / ${scenes.length}`;
+        startTime = performance.now();
+        hudBar.style.width = '0%';
+        syncVideos(scenes[idx]);
+      }
+
+      function tick(now) {
+        if (playing) {
+          const dur = Number(scenes[idx].dataset.dur || 5000) * speedMult;
+          const elapsed = now - startTime;
+          const pct = Math.min(100, (elapsed / dur) * 100);
+          hudBar.style.width = `${pct}%`;
+          if (elapsed >= dur) go(idx + 1);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      playBtn.addEventListener('click', () => {
+        playing = !playing;
+        playBtn.textContent = playing ? '❚❚ Pause' : '▶ Play';
+        startTime = performance.now();
+        const vids = scenes[idx].querySelectorAll('video');
+        vids.forEach((v) => {
+          if (playing) v.play().catch(() => {});
+          else v.pause();
+        });
+      });
+
+      document.getElementById('prevBtn').addEventListener('click', () => go(idx - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => go(idx + 1));
+      document.getElementById('fsBtn').addEventListener('click', () => {
+        if (!document.fullscreenElement) stage.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      });
+
+      document.querySelectorAll('.style-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.style-tab').forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          const cfg = styleConfig[tab.dataset.style];
+          stage.className = `cinema-stage ${cfg.cls}`;
+          speedMult = cfg.mult;
+          hookSub.textContent = cfg.sub;
+          go(0);
+        });
+      });
+
+      go(0);
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

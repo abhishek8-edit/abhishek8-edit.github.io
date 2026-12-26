@@ -4,7 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Abhishek — Creative Video Editor</title>
-  <meta name="description" content="Abhishek is a creative video editor helping YouTubers, Instagram creators, influencers, personal brands, and businesses turn raw footage into engaging visual stories." />
+  <meta name="description" content="Abhishek is a creative video editor helping YouTubers, Instagram creators, influencers, and businesses turn raw footage into engaging visual stories." />
+  <meta property="og:title" content="Abhishek — Creative Video Editor" />
+  <meta property="og:description" content="Turning raw footage into engaging visual experiences through creative editing, motion graphics and sound design." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -17,9 +19,9 @@
       <a href="#top" class="brand" aria-label="Abhishek Home">
         <span class="brand-mark" aria-hidden="true">
           <svg width="24" height="21" viewBox="0 0 26 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M10.8 1L1 21H7.1L13.5 7.4L10.8 1Z" fill="#6B7344"/>
-            <path d="M15.2 1L25 21H18.9L12.5 7.4L15.2 1Z" fill="#2E3528"/>
-            <path d="M8.8 15.2H17.2L15.6 18.6H10.4L8.8 15.2Z" fill="#6B7344"/>
+            <path d="M10.8 1L1 21H7.1L13.5 7.4L10.8 1Z" fill="#737B46"/>
+            <path d="M15.2 1L25 21H18.9L12.5 7.4L15.2 1Z" fill="#30382B"/>
+            <path d="M8.8 15.2H17.2L15.6 18.6H10.4L8.8 15.2Z" fill="#737B46"/>
           </svg>
         </span>
         <span>Abhishek</span>
@@ -30,16 +32,14 @@
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#top" class="nav-link active" data-nav="top">Home</a>
         <a href="#work" class="nav-link" data-nav="work">Work</a>
-        <a href="#motion" class="nav-link" data-nav="motion">Motion</a>
-        <a href="#case-studies" class="nav-link" data-nav="case-studies">Case Studies</a>
         <a href="#services" class="nav-link" data-nav="services">Services</a>
         <a href="#about" class="nav-link" data-nav="about">About</a>
       </nav>
 
-      <a href="#contact" class="nav-cta">
+      <a href="#contact" class="nav-cta nav-cta-bold">
         <span>Let's Collaborate</span>
         <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-          <path d="M3 11L11 3M11 3H4.5M11 3V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3 11L11 3M11 3H4.5M11 3V9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </a>
 
@@ -50,10 +50,8 @@
     </div>
 
     <div class="mobile-panel" id="mobilePanel" aria-hidden="true">
-      <a href="#showreel">Showreel</a>
-      <a href="#work">Selected Work</a>
-      <a href="#motion">Motion Graphics</a>
-      <a href="#case-studies">Case Studies</a>
+      <a href="#top">Home</a>
+      <a href="#work">Work</a>
       <a href="#services">Services</a>
       <a href="#about">About</a>
       <a href="#contact" class="mobile-cta">Let's Collaborate</a>
@@ -61,12 +59,12 @@
   </header>
 
   <main id="top">
-    <!-- A. HERO SECTION — CLEAN IMAGE 2 LAYOUT WITH IMAGE 1 COLORS -->
+    <!-- A. HERO SECTION -->
     <section class="hero surface-bone">
       <div class="hero-organic-bg" aria-hidden="true">
         <svg viewBox="0 0 900 720" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMaxYMin slice">
-          <path d="M900 0H480C560 110 620 210 540 330C450 465 310 560 220 720H900V0Z" fill="#6B7344" fill-opacity="0.16"/>
-          <path d="M900 40C790 120 760 230 820 360C860 445 780 560 660 720H900V40Z" fill="#2E3528" fill-opacity="0.18"/>
+          <path d="M900 0H480C560 110 620 210 540 330C450 465 310 560 220 720H900V0Z" fill="#737B46" fill-opacity="0.14"/>
+          <path d="M900 40C790 120 760 230 820 360C860 445 780 560 660 720H900V40Z" fill="#30382B" fill-opacity="0.16"/>
         </svg>
       </div>
       <div class="container">
@@ -103,17 +101,14 @@
             </div>
           </div>
 
-          <!-- Clean Image 2 Featured Reel Card in Image 1 Deep Olive Tone -->
+          <!-- Featured Reel Frame wired to real showreel poster -->
           <div class="hero-visual reveal">
             <a href="#showreel" class="hero-frame" aria-label="Jump to showreel">
               <div class="hero-frame-bg" id="heroFrameBg"></div>
+              <div class="hero-frame-scrim" aria-hidden="true"></div>
               <div class="hero-frame-top">
                 <span>Featured Reel</span>
                 <span>16:9 / 9:16</span>
-              </div>
-              <div class="hero-frame-center">
-                <h2 class="hero-frame-title">Story-driven edits built for retention, not clutter.</h2>
-                <p class="hero-frame-sub">Swap this frame with a still from your strongest edit inside <code>data.js</code>.</p>
               </div>
               <div class="hero-frame-bottom">
                 <span class="hero-frame-link">
@@ -122,11 +117,11 @@
                     <path d="M3 11L11 3M11 3H4.5M11 3V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </span>
-                <span id="heroReelDur">01:30</span>
+                <span id="heroReelDur">00:45</span>
               </div>
             </a>
             <div class="hero-caption">
-              <span>YouTubers &bull; Instagram Creators &bull; Personal Brands</span>
+              <span>YouTubers &bull; Instagram Creators &bull; Businesses</span>
               <span>Worldwide</span>
             </div>
           </div>
@@ -134,7 +129,7 @@
       </div>
     </section>
 
-    <!-- B. SHOWREEL — DEEP OLIVE -->
+    <!-- B. SHOWREEL — DEEP OLIVE (with BOTH Watch Showreel & View Showreel Case Study) -->
     <section class="section surface-olive" id="showreel">
       <div class="container">
         <div class="section-head reveal">
@@ -146,110 +141,99 @@
             <h2 class="section-title">A quick look at the pacing and craft.</h2>
           </div>
           <p class="section-copy">
-            One reel gives you the feel of my editing rhythm. Scroll right below for full individual edits, spec projects, and process breakdowns.
+            Watch the reel for a fast feel of my editing rhythm, pacing, storytelling, and sound design across recent edits.
           </p>
         </div>
 
-        <button class="showreel-player reveal" type="button" id="openShowreel" aria-label="Play showreel preview">
-          <div class="showreel-stage">
-            <div class="showreel-bg" id="showreelBg"></div>
-            <div class="showreel-top">
-              <span>Showreel Placeholder</span>
-              <span id="showreelDuration">DURATION — 01:30</span>
+        <div class="showreel-wrap reveal">
+          <button class="showreel-player" type="button" id="openShowreel" aria-label="Watch showreel">
+            <div class="showreel-stage">
+              <div class="showreel-bg" id="showreelBg"></div>
+              <div class="showreel-scrim" aria-hidden="true"></div>
+              <div class="showreel-top">
+                <span>Featured Showreel</span>
+                <span id="showreelDuration">DURATION — 00:45</span>
+              </div>
+              <div class="showreel-center">
+                <span class="reel-play-btn" aria-hidden="true">
+                  <svg width="22" height="24" viewBox="0 0 22 24" fill="none">
+                    <path d="M20 12L2 22.4V1.6L20 12Z" fill="currentColor"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="showreel-bottom">
+                <span>Click to play</span>
+                <span>16:9 &bull; HD</span>
+              </div>
             </div>
-            <div class="showreel-center">
-              <span class="reel-play-btn" aria-hidden="true">
-                <svg width="22" height="24" viewBox="0 0 22 24" fill="none">
-                  <path d="M20 12L2 22.4V1.6L20 12Z" fill="currentColor"/>
-                </svg>
-              </span>
-            </div>
-            <div class="showreel-bottom">
-              <span>Click to preview</span>
-              <span>Editable via data.js</span>
-            </div>
-          </div>
+          </button>
+
           <div class="reel-caption-bar">
-            <span class="reel-caption-title" id="showreelTitle">Selected Editing Showreel</span>
-            <span class="reel-caption-note">Replace with your MP4 file or YouTube / Vimeo link when ready.</span>
-          </div>
-        </button>
-      </div>
-    </section>
-
-    <!-- C. SELECTED WORK — BONE WHITE ASYMMETRICAL GALLERY -->
-    <section class="section surface-bone" id="work">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <div class="meta-label">
-              <span class="meta-index" aria-hidden="true"></span>
-              <span>Selected Work</span>
+            <div>
+              <span class="reel-caption-title" id="showreelTitle">Selected Editing Showreel</span>
+              <p class="reel-caption-note" id="showreelDesc"></p>
             </div>
-            <h2 class="section-title">Strongest edits first, built for real audiences.</h2>
-          </div>
-          <p class="section-copy">
-            Individual projects across short-form, YouTube Shorts, long-form, motion graphics, and sound design. Spec and personal pieces are clearly labeled.
-          </p>
-        </div>
-
-        <div class="filter-bar reveal">
-          <div class="filter-tabs" role="tablist" aria-label="Filter projects">
-            <button class="filter-tab active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
-            <button class="filter-tab" type="button" data-filter="short-form" role="tab" aria-selected="false">Short-form</button>
-            <button class="filter-tab" type="button" data-filter="youtube-shorts" role="tab" aria-selected="false">YouTube Shorts</button>
-            <button class="filter-tab" type="button" data-filter="long-form" role="tab" aria-selected="false">Long-form</button>
-            <button class="filter-tab" type="button" data-filter="motion-graphics" role="tab" aria-selected="false">Motion Graphics</button>
-            <button class="filter-tab" type="button" data-filter="sound-design" role="tab" aria-selected="false">Sound Design</button>
-          </div>
-          <span class="filter-count" id="projectCount">6 projects</span>
-        </div>
-
-        <div class="editorial-grid" id="editorialGrid"></div>
-      </div>
-    </section>
-
-    <!-- D. MOTION GRAPHICS — SOFT BEIGE -->
-    <section class="section surface-beige" id="motion">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <div class="meta-label">
-              <span class="meta-index" aria-hidden="true"></span>
-              <span>Motion Graphics</span>
+            <div class="reel-actions">
+              <button type="button" class="btn btn-olive-pill" id="watchShowreelBtn">
+                <span>Watch Showreel</span>
+                <span class="btn-pill-arrow" aria-hidden="true">
+                  <svg width="11" height="12" viewBox="0 0 11 12" fill="none">
+                    <path d="M2 1.2L10 6L2 10.8V1.2Z" fill="currentColor"/>
+                  </svg>
+                </span>
+              </button>
+              <a href="showreel.html" class="btn btn-outline-light">
+                <span>Interactive Reel Studio</span>
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M3 11L11 3M11 3H4.5M11 3V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
             </div>
-            <h2 class="section-title">Bringing ideas to life.</h2>
           </div>
-          <p class="section-copy">
-            Kinetic typography, logo animations, animated text, visual effects, and clean transitions designed to support the story rather than overwhelm it.
-          </p>
         </div>
-
-        <div class="motion-grid" id="motionGrid"></div>
       </div>
     </section>
 
-    <!-- E. CASE STUDIES — BONE WHITE EDITORIAL INDEX -->
-    <section class="section surface-bone" id="case-studies">
+    <!-- C. WORK — VISUAL-FIRST HORIZONTAL CAROUSEL (ANSHWORKS-INSPIRED) -->
+    <section class="section surface-bone work-showcase" id="work">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <div class="meta-label">
-              <span class="meta-index" aria-hidden="true"></span>
-              <span>Case Studies</span>
-            </div>
-            <h2 class="section-title">Behind every frame, there's a story.</h2>
+        <div class="work-header reveal">
+          <div class="meta-label">
+            <span class="meta-index" aria-hidden="true"></span>
+            <span>Work</span>
           </div>
-          <p class="section-copy">
-            Open any project to explore the objective, creative direction, editing process, timeline breakdown, before-and-after comparison, and software used.
-          </p>
+          <h2 class="section-title">Selected edits, built for retention.</h2>
         </div>
 
-        <div class="case-list" id="caseList"></div>
+        <div class="reel-carousel-wrap reveal">
+          <button type="button" class="carousel-arrow carousel-prev" id="carouselPrev" aria-label="Scroll previous projects">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div class="reel-carousel-viewport" id="carouselViewport">
+            <ul class="reel-carousel-track" id="workCarousel" role="list"></ul>
+          </div>
+
+          <button type="button" class="carousel-arrow carousel-next" id="carouselNext" aria-label="Scroll next projects">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="carousel-footer reveal">
+          <div class="carousel-dots" id="carouselDots" aria-label="Carousel slide navigation"></div>
+          <div class="carousel-progress-wrap" aria-hidden="true">
+            <div class="carousel-progress-bar" id="carouselProgressBar"></div>
+          </div>
+          <span class="carousel-counter mono" id="carouselCounter">01 / 08</span>
+        </div>
       </div>
     </section>
 
-    <!-- F. SERVICES — DEEP OLIVE STICKY SPLIT -->
+    <!-- D. SERVICES — DEEP OLIVE STICKY SPLIT -->
     <section class="section surface-olive" id="services">
       <div class="container services-layout">
         <div class="services-sticky reveal">
@@ -259,14 +243,16 @@
           </div>
           <h2 class="section-title">Four focused ways we can work together.</h2>
           <p class="services-intro">
-            Clear deliverables built for YouTubers, Instagram creators, influencers, personal brands, and businesses who want consistent quality without managing post-production themselves.
+            Clear deliverables built for YouTubers, Instagram creators, influencers, and businesses who want consistent quality without managing post-production themselves.
           </p>
           <div style="margin-top: 2rem;">
-            <a href="#contact" class="btn btn-olive">
+            <a href="#contact" class="btn btn-olive-pill">
               <span>Discuss Your Project</span>
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <path d="M3 11L11 3M11 3H4.5M11 3V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+              <span class="btn-pill-arrow" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
+                  <path d="M3 11L11 3M11 3H4.5M11 3V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
             </a>
           </div>
         </div>
@@ -275,7 +261,120 @@
       </div>
     </section>
 
-    <!-- G. ABOUT — BONE WHITE -->
+    <!-- E. PROCESS — SOFT BEIGE ASYMMETRICAL EDITORIAL GRID -->
+    <section class="section surface-beige" id="process">
+      <div class="container">
+        <div class="process-head reveal">
+          <div class="meta-label">
+            <span class="meta-index" aria-hidden="true"></span>
+            <span>Process</span>
+          </div>
+          <h2 class="section-title">From raw clip to ready to post.</h2>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-card pc-span-4 reveal" style="transition-delay:0ms;">
+            <div class="process-card-top">
+              <span class="process-num">01</span>
+              <span class="process-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path d="M3 7.5A2 2 0 0 1 5 5.5h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                  <path d="M8 13h8M8 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+            <div>
+              <h3 class="process-title">Share Footage &amp; Brief</h3>
+              <p class="process-desc">Send your raw clips via Drive or Dropbox, plus a quick note on your goal and any style reference you like.</p>
+            </div>
+          </article>
+
+          <article class="process-card pc-span-5 pc-offset reveal" style="transition-delay:70ms;">
+            <div class="process-card-top">
+              <span class="process-num">02</span>
+              <span class="process-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="4" width="8" height="7" rx="1.2" stroke="currentColor" stroke-width="1.6"/>
+                  <rect x="13" y="4" width="8" height="7" rx="1.2" stroke="currentColor" stroke-width="1.6"/>
+                  <rect x="3" y="13" width="18" height="7" rx="1.2" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+              </span>
+            </div>
+            <div>
+              <h3 class="process-title">Hook &amp; Story Plan</h3>
+              <p class="process-desc">We pull the strongest takes, lock the opening hook, and map the pacing so viewers stay past the first scroll.</p>
+            </div>
+          </article>
+
+          <article class="process-card pc-span-3 reveal" style="transition-delay:140ms;">
+            <div class="process-card-top">
+              <span class="process-num">03</span>
+              <span class="process-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <circle cx="6.5" cy="7" r="2.5" stroke="currentColor" stroke-width="1.6"/>
+                  <circle cx="6.5" cy="17" r="2.5" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M8.5 8.5L20 18M8.5 15.5L20 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+            <div>
+              <h3 class="process-title">The Core Edit</h3>
+              <p class="process-desc">Pauses are cut tight and clips, B-roll, and captions are shaped into one smooth, watchable story.</p>
+            </div>
+          </article>
+
+          <article class="process-card pc-span-3 reveal" style="transition-delay:60ms;">
+            <div class="process-card-top">
+              <span class="process-num">04</span>
+              <span class="process-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 12v0M8 8v8M12 5v14M16 9v6M20 12v0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+            <div>
+              <h3 class="process-title">Motion, Sound &amp; Color</h3>
+              <p class="process-desc">Text animations, clean audio mix, subtle sound effects, and balanced color give your clip real polish.</p>
+            </div>
+          </article>
+
+          <article class="process-card pc-span-4 pc-offset reveal" style="transition-delay:120ms;">
+            <div class="process-card-top">
+              <span class="process-num">05</span>
+              <span class="process-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M12 4a8 8 0 0 1 0 16V4Z" fill="currentColor" fill-opacity="0.18"/>
+                  <circle cx="12" cy="12" r="2.2" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+              </span>
+            </div>
+            <div>
+              <h3 class="process-title">Review &amp; Refine</h3>
+              <p class="process-desc">You watch the draft and share timestamped notes. We tweak pacing, text, or sound until it feels right.</p>
+            </div>
+          </article>
+
+          <article class="process-card process-card-dark pc-span-5 reveal" style="transition-delay:180ms;">
+            <div class="process-card-top">
+              <span class="process-num">06</span>
+              <span class="process-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 15V4m0 0l-4 4m4-4l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+            <div>
+              <h3 class="process-title">Ready-to-Post Delivery</h3>
+              <p class="process-desc">Your final video is exported sharp and sized for Reels, Shorts, or YouTube — ready to upload.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. ABOUT — BONE WHITE -->
     <section class="section surface-bone" id="about">
       <div class="container about-layout">
         <div class="reveal">
@@ -288,7 +387,7 @@
             I'm Abhishek — a video editor drawn to clear storytelling, measured pacing, and visuals that earn attention without shouting for it.
           </p>
           <p class="about-body">
-            Good editing disappears when it works. Whether I'm cutting a 40-second Reel or structuring a full YouTube video, I focus on what serves your message and keeps the viewer engaged from start to finish. I collaborate with creators, personal brands, and international teams to turn raw recordings into finished videos they're proud to publish.
+            Good editing disappears when it works. Whether I'm cutting a short-form Reel or structuring a full YouTube video, I focus on what serves your message and keeps the viewer engaged from start to finish. I collaborate with creators and international teams to turn raw recordings into finished videos they're proud to publish.
           </p>
 
           <div class="about-principles">
@@ -306,7 +405,7 @@
         <div class="portrait-box reveal">
           <div class="portrait-inner" id="portraitContainer">
             <span class="portrait-letter">A</span>
-            <span class="portrait-note">Portrait placeholder<br/>Add assets/portrait.jpg in data.js</span>
+            <span class="portrait-note">Abhishek</span>
           </div>
           <div class="portrait-caption">
             <span>Abhishek</span>
@@ -316,7 +415,7 @@
       </div>
     </section>
 
-    <!-- H. SOFTWARE & TOOLS — SOFT BEIGE -->
+    <!-- F. SOFTWARE & TOOLS — SOFT BEIGE (Includes DaVinci Resolve) -->
     <section class="section surface-beige" id="tools">
       <div class="container">
         <div class="meta-label reveal">
@@ -325,108 +424,205 @@
         </div>
         <div class="tools-rail reveal">
           <div class="tool-item">
-            <svg class="tool-logo" viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
+            <svg class="tool-logo" viewBox="0 0 64 64" width="46" height="46" aria-hidden="true">
               <rect width="64" height="64" rx="10" fill="#00005B"/>
               <text x="32" y="42" text-anchor="middle" fill="#9999FF" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="28">Pr</text>
             </svg>
             <div>
               <div class="tool-name">Adobe Premiere Pro</div>
-              <div class="tool-use">Story editing, pacing &amp; grading</div>
+              <div class="tool-use">Story editing &amp; pacing</div>
             </div>
           </div>
 
           <div class="tool-item">
-            <svg class="tool-logo" viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
+            <svg class="tool-logo" viewBox="0 0 64 64" width="46" height="46" aria-hidden="true">
               <rect width="64" height="64" rx="10" fill="#00005B"/>
               <text x="32" y="42" text-anchor="middle" fill="#9999FF" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="28">Ae</text>
             </svg>
             <div>
               <div class="tool-name">Adobe After Effects</div>
-              <div class="tool-use">Motion graphics &amp; compositing</div>
+              <div class="tool-use">Motion &amp; compositing</div>
             </div>
           </div>
 
           <div class="tool-item">
-            <svg class="tool-logo" viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
+            <svg class="tool-logo" viewBox="0 0 64 64" width="46" height="46" aria-hidden="true">
               <rect width="64" height="64" rx="10" fill="#001E36"/>
               <text x="32" y="42" text-anchor="middle" fill="#31A8FF" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="28">Ps</text>
             </svg>
             <div>
               <div class="tool-name">Adobe Photoshop</div>
-              <div class="tool-use">Custom assets &amp; visual frames</div>
+              <div class="tool-use">Assets &amp; thumbnails</div>
             </div>
           </div>
 
           <div class="tool-item">
-            <svg class="tool-logo" viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
-              <rect width="64" height="64" rx="10" fill="#00005B"/>
-              <text x="32" y="42" text-anchor="middle" fill="#9999FF" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="28">Au</text>
+            <svg class="tool-logo" viewBox="0 0 64 64" width="46" height="46" aria-hidden="true">
+              <rect width="64" height="64" rx="10" fill="#1E2022"/>
+              <circle cx="32" cy="21.5" r="10.5" fill="#F24C4C"/>
+              <circle cx="22.8" cy="38.5" r="10.5" fill="#30B55E"/>
+              <circle cx="41.2" cy="38.5" r="10.5" fill="#3B8DF2"/>
+              <circle cx="32" cy="32.8" r="5" fill="#1E2022"/>
             </svg>
             <div>
-              <div class="tool-name">Adobe Audition</div>
-              <div class="tool-use">Audio cleanup &amp; sound mixing</div>
+              <div class="tool-name">DaVinci Resolve</div>
+              <div class="tool-use">Color grading &amp; finishing</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- I. CONTACT — DEEP OLIVE -->
-    <section class="section surface-olive" id="contact">
-      <div class="container">
-        <div class="meta-label reveal">
-          <span class="meta-index" aria-hidden="true"></span>
-          <span>Contact</span>
+    <!-- G. FAQ SECTION — BONE WHITE ACCORDION -->
+    <section class="section surface-bone" id="faq">
+      <div class="container faq-layout">
+        <div class="reveal">
+          <div class="meta-label">
+            <span class="meta-index" aria-hidden="true"></span>
+            <span>FAQ</span>
+          </div>
+          <h2 class="section-title">Common questions, answered clearly.</h2>
+          <p class="faq-intro">
+            Straightforward details about how projects work, what I need from you, and how we get started.
+          </p>
         </div>
 
-        <h2 class="contact-headline reveal">Let's create something worth watching.</h2>
+        <div class="faq-list reveal" id="faqList"></div>
+      </div>
+    </section>
 
-        <div class="contact-grid">
-          <div class="reveal">
-            <p class="contact-note">
-              Share a quick overview of your channel, footage, timeline, and what you're aiming to create. I reply directly and keep the process simple.
-            </p>
-            <a href="mailto:hello@abhishek-editor.com" class="btn btn-olive" id="contactEmailBtn">
-              <span>Let's Collaborate</span>
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <path d="M3 11L11 3M11 3H4.5M11 3V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
+    <!-- H. CONTACT & CLIENT INQUIRY — REFERENCE-INSPIRED 2-COLUMN LAYOUT -->
+    <section class="section surface-beige" id="contact">
+      <div class="container inquiry-layout">
+        <!-- Left: Headline + Direct Contact Channels -->
+        <div class="reveal">
+          <div class="meta-label">
+            <span class="meta-index" aria-hidden="true"></span>
+            <span>Contact &amp; Inquiry</span>
           </div>
+          <h2 class="inquiry-headline">Let's work on something great.</h2>
+          <p class="inquiry-support">
+            Have a project in mind? Tell me a little about it and let's discuss how I can help.
+          </p>
 
-          <div class="contact-rows reveal">
-            <button type="button" class="contact-row" id="copyEmailBtn">
+          <div class="channel-cards">
+            <a href="https://wa.me/918743900268" target="_blank" rel="noopener noreferrer" class="channel-card" id="waCard">
+              <span class="channel-card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.3-4.3a8.5 8.5 0 1 1 15.7-4.4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                  <path d="M9.4 9.2c.2-.4.4-.4.6-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.4.5c-.1.1-.1.3 0 .5.4.7 1.1 1.4 1.9 1.8.2.1.3.1.5-.1l.5-.6c.2-.2.4-.2.6-.1l1.5.7c.2.1.4.2.4.4 0 .4-.2 1.1-.8 1.5-.5.3-1.1.4-1.8.2-1.9-.6-3.7-2.2-4.6-4.1-.4-.8-.3-1.6.1-2.1Z" fill="currentColor"/>
+                </svg>
+              </span>
               <div>
-                <div class="contact-row-label">Email</div>
-                <div class="contact-row-value" id="contactEmailText">hello@abhishek-editor.com</div>
+                <span class="channel-card-label">WhatsApp</span>
+                <span class="channel-card-value" id="waValue">+91 87439 00268</span>
               </div>
-              <span class="mono" style="font-size:0.7rem;color:var(--bone-dim);">COPY</span>
+              <span class="channel-card-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <button type="button" class="channel-card" id="copyEmailBtn">
+              <span class="channel-card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7"/>
+                  <path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div>
+                <span class="channel-card-label">Email (click to copy)</span>
+                <span class="channel-card-value" id="contactEmailText">abhishek.work628@gmail.com</span>
+              </div>
+              <span class="channel-card-arrow mono" style="font-size:0.68rem;">COPY</span>
             </button>
 
-            <a href="#contact" class="contact-row" data-social="instagram">
+            <a href="#contact" class="channel-card" data-social="instagram">
+              <span class="channel-card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" stroke="currentColor" stroke-width="1.7"/>
+                  <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
+                  <circle cx="17.2" cy="6.8" r="1" fill="currentColor"/>
+                </svg>
+              </span>
               <div>
-                <div class="contact-row-label">Instagram</div>
-                <div class="contact-row-value">@your-handle (placeholder)</div>
+                <span class="channel-card-label">Instagram</span>
+                <span class="channel-card-value">Editable placeholder — add in data.js</span>
               </div>
-              <span class="mono" style="font-size:0.7rem;color:var(--bone-dim);">↗</span>
+              <span class="channel-card-arrow" aria-hidden="true">↗</span>
             </a>
 
-            <a href="#contact" class="contact-row" data-social="youtube">
+            <a href="#contact" class="channel-card" data-social="linkedin">
+              <span class="channel-card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <rect x="3.5" y="3.5" width="17" height="17" rx="3" stroke="currentColor" stroke-width="1.7"/>
+                  <path d="M8 10.2V16.5M8 7.5V7.6M11.6 16.5V12.5C11.6 11.2 12.6 10.2 13.9 10.2C15.2 10.2 16 11.1 16 12.5V16.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+              </span>
               <div>
-                <div class="contact-row-label">YouTube</div>
-                <div class="contact-row-value">youtube.com/@your-channel</div>
+                <span class="channel-card-label">LinkedIn</span>
+                <span class="channel-card-value">Editable placeholder — add in data.js</span>
               </div>
-              <span class="mono" style="font-size:0.7rem;color:var(--bone-dim);">↗</span>
-            </a>
-
-            <a href="#contact" class="contact-row" data-social="linkedin">
-              <div>
-                <div class="contact-row-label">LinkedIn / Social</div>
-                <div class="contact-row-value">Connect with Abhishek</div>
-              </div>
-              <span class="mono" style="font-size:0.7rem;color:var(--bone-dim);">↗</span>
+              <span class="channel-card-arrow" aria-hidden="true">↗</span>
             </a>
           </div>
+        </div>
+
+        <!-- Right: Deep Olive Client Inquiry Form -->
+        <div class="inquiry-panel reveal">
+          <h3 class="inquiry-panel-title">Client Inquiry</h3>
+          <form id="inquiryForm" novalidate>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="fullName">Full Name *</label>
+                <input type="text" id="fullName" name="fullName" placeholder="Your name" required />
+              </div>
+              <div class="form-field">
+                <label for="emailAddr">Email Address *</label>
+                <input type="email" id="emailAddr" name="emailAddr" placeholder="you@email.com" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="companyName">Company / Creator Name</label>
+                <input type="text" id="companyName" name="companyName" placeholder="Optional" />
+              </div>
+              <div class="form-field">
+                <label for="serviceType">Type of Service *</label>
+                <select id="serviceType" name="serviceType" required>
+                  <option value="Short-form Video Editing">Short-form Video Editing</option>
+                  <option value="Long-form YouTube Editing">Long-form YouTube Editing</option>
+                  <option value="Motion Graphics">Motion Graphics</option>
+                  <option value="Sound Design">Sound Design</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="deadline">Expected Deadline</label>
+              <input type="date" id="deadline" name="deadline" />
+            </div>
+
+            <div class="form-field">
+              <label for="projectDetails">Project Details *</label>
+              <textarea id="projectDetails" name="projectDetails" rows="4" placeholder="Footage link, video length, reference style, or goals" required></textarea>
+            </div>
+
+            <p class="form-error" id="formError" role="alert"></p>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-form-primary">
+                <span>Submit Inquiry</span>
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M3 11L11 3M11 3H4.5M11 3V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button type="button" class="btn btn-form-secondary" id="sendWaBtn">Send on WhatsApp</button>
+              <button type="button" class="btn btn-form-secondary" id="copyBriefBtn">Copy Brief</button>
+            </div>
+
+            <p class="form-footnote">
+              Submitting opens a ready-to-send email draft to <code>abhishek.work628@gmail.com</code> (or WhatsApp draft). Nothing is stored on a server.
+            </p>
+          </form>
         </div>
       </div>
     </section>
@@ -436,9 +632,8 @@
     <div class="container footer-inner">
       <div class="footer-brand">Abhishek &mdash; Video Editor</div>
       <div class="footer-links">
+        <a href="#top">Home</a>
         <a href="#work">Work</a>
-        <a href="#motion">Motion</a>
-        <a href="#case-studies">Case Studies</a>
         <a href="#services">Services</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
