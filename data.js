@@ -22,12 +22,12 @@ window.PORTFOLIO = {
 
   showreel: {
     id: 'showreel',
-    title: 'Selected Editing Showreel',
-    duration: '00:34',
+    title: 'Master Showreel',
+    duration: '01:00',
     description:
-      'A 34-second client-focused showreel showing real Before & After transformations, what you get when working together, the workflow, and how to start.',
-    thumbnailUrl: 'assets/abhishek-showreel-poster-v2.jpg',
-    videoUrl: 'assets/abhishek-showreel-v2.mp4',
+      'A 60-second master showreel showcasing short-form hooks, YouTube storytelling, motion graphics, color grading, and sound design.',
+    thumbnailUrl: 'assets/master-showreel-poster.jpg',
+    videoUrl: 'assets/master-showreel.mp4',
   },
 
   /* Existing projects preserved in exact order — visual-first gallery */
