@@ -22,10 +22,10 @@ window.PORTFOLIO = {
 
   showreel: {
     id: 'showreel',
-    title: 'Master Showreel',
+    title: 'Master Showvideo',
     duration: '01:00',
     description:
-      'A 60-second master showreel showcasing short-form hooks, YouTube storytelling, motion graphics, color grading, and sound design.',
+      'A 60-second master showvideo showcasing short-form hooks, YouTube storytelling, motion graphics, color grading, and sound design.',
     thumbnailUrl: 'assets/master-showreel-poster.jpg',
     videoUrl: 'assets/master-showreel.mp4',
   },
@@ -37,7 +37,8 @@ window.PORTFOLIO = {
       title: 'Real Estate Promotional Reel',
       description:
         'A dynamic real estate promotional reel featuring kinetic typography, smooth transitions, cinematic property visuals, animated text, and polished motion graphics.',
-      thumbnailUrl: '',
+      thumbnailUrl: 'assets/thumbs/real-estate-reel.jpg',
+      rawThumbnailUrl: 'assets/thumbs/real-estate-raw.jpg',
       rawVideoUrl: 'assets/real-estate-raw.mp4',
       videoUrl: 'assets/real-estate-reel.mp4',
       tone: '#30382B',
@@ -46,7 +47,7 @@ window.PORTFOLIO = {
     {
       id: 'real-estate-promo-final',
       title: 'Real Estate Promotional Reel — Final Edit',
-      thumbnailUrl: '',
+      thumbnailUrl: 'assets/thumbs/real-estate-reel.jpg',
       videoUrl: 'assets/real-estate-reel.mp4',
       tone: '#30382B',
     },
@@ -55,7 +56,8 @@ window.PORTFOLIO = {
       title: 'Short-Form Reel — Raw to Final',
       description:
         'A raw-to-final vertical edit showcasing tighter pacing, smooth transitions, clean animated text, balanced color grading, and polished sound design.',
-      thumbnailUrl: '',
+      thumbnailUrl: 'assets/thumbs/clip-03-final.jpg',
+      rawThumbnailUrl: 'assets/thumbs/clip-03-raw.jpg',
       rawVideoUrl: 'assets/clip-03-raw.mp4',
       videoUrl: 'assets/clip-03-final.mp4',
       tone: '#30382B',
@@ -64,7 +66,7 @@ window.PORTFOLIO = {
     {
       id: 'portfolio-clip-03-final',
       title: 'Short-Form Reel — Final Edit',
-      thumbnailUrl: '',
+      thumbnailUrl: 'assets/thumbs/clip-03-final.jpg',
       videoUrl: 'assets/clip-03-final.mp4',
       tone: '#30382B',
     },

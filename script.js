@@ -139,7 +139,7 @@
   }
 
   const triggerShowreel = () =>
-    openModal('Showreel', data.showreel.title, data.showreel.description, data.showreel.videoUrl);
+    openModal('Showvideo', data.showreel.title, data.showreel.description, data.showreel.videoUrl);
   document.getElementById('openShowreel')?.addEventListener('click', triggerShowreel);
   document.getElementById('watchShowreelBtn')?.addEventListener('click', triggerShowreel);
   modalClose?.addEventListener('click', closeModal);
@@ -161,26 +161,41 @@
         ? `<div class="ba-collage-card" data-ba-card="${p.id}">
              <div class="ba-mini ba-mini-before">
                <span class="ba-mini-label">BEFORE</span>
-               <video class="ba-vid-before" src="${p.rawVideoUrl}" muted loop playsinline preload="metadata" aria-label="${p.title} raw footage"></video>
+               <video class="ba-vid-before" src="${p.rawVideoUrl}" poster="${p.rawThumbnailUrl || ''}" muted loop playsinline preload="none" aria-label="${p.title} raw footage"></video>
              </div>
              <div class="ba-mini ba-mini-after">
                <span class="ba-mini-label ba-mini-label-accent">AFTER</span>
-               <video class="ba-vid-after" src="${p.videoUrl}" loop playsinline preload="metadata" aria-label="${p.title} final edit"></video>
+               <video class="ba-vid-after" src="${p.videoUrl}" poster="${p.thumbnailUrl || ''}" loop playsinline preload="none" aria-label="${p.title} final edit"></video>
              </div>
+             <span class="vid-loading" aria-hidden="true"><span class="vid-spinner"></span></span>
              <button type="button" class="ba-collage-play" data-ba-toggle="${p.id}" aria-label="Play or pause before and after comparison">
                <span class="ba-play-icon">▶</span>
                <span class="ba-play-text">Play Compare</span>
              </button>
            </div>`
         : hasVideo
-          ? `<video src="${p.videoUrl}" poster="${p.thumbnailUrl || ''}" controls loop playsinline preload="metadata" aria-label="${p.title}"></video>`
+          ? `<div class="reel-video-shell" data-video-shell="${p.id}">
+               <video src="${p.videoUrl}" poster="${p.thumbnailUrl || ''}" controls loop playsinline preload="none" aria-label="${p.title}"></video>
+               <button type="button" class="reel-thumb-overlay" style="background-image:url('${p.thumbnailUrl || ''}');" aria-label="Play ${p.title}">
+                 <span class="reel-tile-scrim" aria-hidden="true"></span>
+                 <span class="reel-tile-play" aria-hidden="true">
+                   <svg width="16" height="18" viewBox="0 0 16 18" fill="none">
+                     <path d="M14.5 9L1.5 16.6V1.4L14.5 9Z" fill="currentColor"/>
+                   </svg>
+                 </span>
+               </button>
+               <span class="vid-loading" aria-hidden="true"><span class="vid-spinner"></span></span>
+               <span class="vid-error" aria-live="polite">Could not load video</span>
+             </div>`
           : `<button type="button" class="reel-tile-placeholder" style="background-color:${p.tone};${p.thumbnailUrl ? `background-image:url('${p.thumbnailUrl}');` : ''}" data-preview="${p.id}" aria-label="Preview ${p.title}">
-             <span class="reel-tile-play" aria-hidden="true">
-               <svg width="16" height="18" viewBox="0 0 16 18" fill="none">
-                 <path d="M14.5 9L1.5 16.6V1.4L14.5 9Z" fill="currentColor"/>
-               </svg>
-             </span>
-           </button>`;
+               <span class="reel-tile-scrim" aria-hidden="true"></span>
+               <span class="reel-tile-play" aria-hidden="true">
+                 <svg width="16" height="18" viewBox="0 0 16 18" fill="none">
+                   <path d="M14.5 9L1.5 16.6V1.4L14.5 9Z" fill="currentColor"/>
+                 </svg>
+               </span>
+               <span class="reel-placeholder-title">${p.title}</span>
+             </button>`;
 
       const metaHtml = p.showMeta
         ? `<div class="reel-tile-meta">
@@ -199,13 +214,30 @@
       `;
     }).join('');
 
-    workCarousel.querySelectorAll('.reel-tile > video').forEach((vid) => {
-      vid.addEventListener('click', (e) => {
-        // Avoid double-toggling when clicking native browser controls bar at bottom
-        const rect = vid.getBoundingClientRect();
-        if (e.clientY > rect.bottom - 48) return;
-        if (vid.paused) vid.play().catch(() => {});
-        else vid.pause();
+    workCarousel.querySelectorAll('.reel-video-shell').forEach((shell) => {
+      const vid = shell.querySelector('video');
+      const overlay = shell.querySelector('.reel-thumb-overlay');
+      if (!vid || !overlay) return;
+
+      overlay.addEventListener('click', () => {
+        shell.classList.add('is-loading');
+        shell.classList.remove('is-error');
+        overlay.classList.add('is-hidden');
+        vid.play().catch(() => {
+          shell.classList.remove('is-loading');
+          shell.classList.add('is-error');
+        });
+      });
+
+      vid.addEventListener('waiting', () => shell.classList.add('is-loading'));
+      vid.addEventListener('playing', () => {
+        shell.classList.remove('is-loading', 'is-error');
+        overlay.classList.add('is-hidden');
+      });
+      vid.addEventListener('canplay', () => shell.classList.remove('is-loading'));
+      vid.addEventListener('error', () => {
+        shell.classList.remove('is-loading');
+        shell.classList.add('is-error');
       });
     });
 
@@ -216,18 +248,24 @@
       const icon = btn?.querySelector('.ba-play-icon');
       const text = btn?.querySelector('.ba-play-text');
 
+      afterVid?.addEventListener('waiting', () => card.classList.add('is-loading'));
+      afterVid?.addEventListener('playing', () => card.classList.remove('is-loading'));
+      afterVid?.addEventListener('canplay', () => card.classList.remove('is-loading'));
+
       function toggleCompare() {
         if (!beforeVid || !afterVid) return;
         if (afterVid.paused) {
+          card.classList.add('is-loading');
           beforeVid.currentTime = afterVid.currentTime;
           beforeVid.play().catch(() => {});
-          afterVid.play().catch(() => {});
+          afterVid.play().catch(() => card.classList.remove('is-loading'));
           if (icon) icon.textContent = '❚❚';
           if (text) text.textContent = 'Pause';
           card.classList.add('is-playing');
         } else {
           beforeVid.pause();
           afterVid.pause();
+          card.classList.remove('is-loading');
           if (icon) icon.textContent = '▶';
           if (text) text.textContent = 'Play Compare';
           card.classList.remove('is-playing');

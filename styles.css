@@ -1055,7 +1055,112 @@ button {
   color: var(--bone);
 }
 
+.reel-video-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--deep-olive);
+}
+
+.reel-video-shell video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.reel-thumb-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--deep-olive);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 280ms var(--ease);
+}
+
+.reel-thumb-overlay.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.reel-tile-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(41, 40, 32, 0.16) 0%, rgba(41, 40, 32, 0.34) 55%, rgba(41, 40, 32, 0.62) 100%);
+  pointer-events: none;
+}
+
+.reel-placeholder-title {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1.15rem;
+  z-index: 2;
+  font-family: var(--font-heading);
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--bone);
+  text-align: center;
+}
+
+.vid-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(41, 40, 32, 0.42);
+  pointer-events: none;
+}
+
+.is-loading .vid-loading {
+  display: flex;
+}
+
+.vid-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(234, 232, 221, 0.3);
+  border-top-color: var(--bone);
+  animation: vidSpin 700ms linear infinite;
+}
+
+@keyframes vidSpin {
+  to { transform: rotate(360deg); }
+}
+
+.vid-error {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 3.5rem;
+  z-index: 8;
+  display: none;
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+  background: rgba(41, 40, 32, 0.88);
+  color: var(--bone);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-align: center;
+}
+
+.is-error .vid-error {
+  display: block;
+}
+
 .reel-tile-placeholder {
+  position: relative;
   width: 100%;
   height: 100%;
   border-radius: 10px;
@@ -1065,10 +1170,13 @@ button {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  overflow: hidden;
   transition: opacity 320ms var(--ease);
 }
 
 .reel-tile-play {
+  position: relative;
+  z-index: 2;
   width: 54px;
   height: 54px;
   border-radius: 50%;
